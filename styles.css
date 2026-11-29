@@ -147,6 +147,9 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
   object-fit: cover;
   object-position: 50% 42%;
 }
+/* Hero pill: the TGW mark on navy, whole, in both themes. */
+.mast-photo--logo { display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, #1c3866, transparent 75%), var(--brand-navy); box-shadow: inset 0 0 0 1px #e8ad2259; }
+.mast-photo--logo img { width: auto; height: .56em; object-fit: contain; }
 .mast-intro {
   margin: clamp(21px, 3vw, 42px) auto 0;
   max-width: 47ch;
