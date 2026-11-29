@@ -64,8 +64,6 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;str
 .wrap{padding-inline:var(--gutter);width:100%}
 .section{padding-block:var(--space)}
 .sheet{background:var(--sheet)}
-.context{display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:550;letter-spacing:.015em;color:var(--sub)}
-.context::before{content:"";width:30px;height:2px;background:var(--gold);flex:none}
 .lede{font-size:clamp(1.08rem,1.4vw,1.45rem);line-height:1.52;color:var(--sub)}
 .actions{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap}
 .btn,.underlink{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px;font-weight:600;font-size:.95rem}
@@ -364,7 +362,7 @@ textarea{resize:vertical}input::placeholder,textarea::placeholder{color:var(--su
 .film-dialog{padding:0;width:min(94vw,26rem,51svh);max-height:95svh;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .film-dialog::backdrop{background:#070e17dc}.film-dialog header{display:flex;align-items:center;justify-content:space-between;padding:13px}
 .film-dialog h2{font:600 1rem/1.2 var(--sans);letter-spacing:0}.film-dialog small{color:var(--sub)}
-.film-dialog button{font-size:1.4rem;width:35px;height:35px;border:1px solid var(--line);border-radius:50%}
+.film-dialog button{display:grid;place-items:center;width:35px;height:35px;border:1px solid var(--line);border-radius:50%}.icon-close{width:18px;height:18px;stroke-width:2}
 .film-dialog video{aspect-ratio:9/16;width:100%;max-height:calc(94svh - 70px);display:block;background:#101b26}
 html:has(.film-dialog[open]){overflow:hidden}
 .page-intro {
@@ -378,7 +376,7 @@ html:has(.film-dialog[open]){overflow:hidden}
   background: linear-gradient(160deg, var(--bg) 20%, var(--warm));
 }
 .page-intro h1 {
-  margin-top: 20px;
+  margin-top: 0;
   font-size: clamp(3.4rem, 7vw, 9.5rem);
   line-height: .95;
   letter-spacing: -.07em;
@@ -571,7 +569,7 @@ html:has(.film-dialog[open]){overflow:hidden}
 .site-header{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(18px);border-bottom-color:color-mix(in srgb,var(--line) 64%,transparent)}
 .brand{letter-spacing:-.055em}
 .header-cta{color:var(--on-gold);background:var(--gold);border-color:transparent}
-.context::before{width:22px;height:1px}
+
 @media(min-width:901px){
   .nav{gap:clamp(12px,2vw,35px)}
   .nav a{padding:7px 5px;font-size:.87rem}
@@ -591,9 +589,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
   border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2vw,32px);
   background:var(--bg)
 }
-.page-brochure .directory, .page-careers .directory {
-  max-width: 1660px;
-  margin-inline: auto;
+/* Very wide screens: the service and role lists add a second column instead of stretching. */
+@media (min-width: 1800px) {
+  .catalogue-list, .role-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 3.5vw, 80px); align-content: start; }
+  .catalogue-list .catalogue-entry { grid-template-columns: 1fr; gap: 12px; }
+  .role-list .role-head .btn { max-width: none; white-space: nowrap; }
 }
 .catalogue-index-group {
   display: grid;
@@ -888,3 +888,4 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
     }
   }
 }
+.foot-base a{display:inline-flex;align-items:center;gap:8px}
