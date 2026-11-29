@@ -147,9 +147,6 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
   object-fit: cover;
   object-position: 50% 42%;
 }
-/* Hero badge: the TGW mark in a white circle, sized to the cap height of the headline. */
-.mast-main .mast-photo--logo { display: grid; place-items: center; width: .78em; height: .78em; border-radius: 50%; background: #fff; box-shadow: 0 .04em .14em -.06em #00194140; }
-.mast-photo--logo img { width: 92%; height: 92%; object-fit: contain; }
 .mast-intro {
   margin: clamp(21px, 3vw, 42px) auto 0;
   max-width: 47ch;
