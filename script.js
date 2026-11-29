@@ -27,7 +27,9 @@
       count.textContent = visible + (visible === 1 ? ' open role' : ' open roles');
     }
     buttons.forEach((button) => button.addEventListener('click', () => selectTeam(button)));
-    selectTeam(buttons[0]);
+    const requestedTeam = new URLSearchParams(window.location.search).get('team');
+    const initialButton = Array.from(buttons).find((button) => button.dataset.team === requestedTeam);
+    selectTeam(initialButton || buttons[0]);
   }
 
   const catalogueLinks = document.querySelectorAll('.catalogue-index-group a');
