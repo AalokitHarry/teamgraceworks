@@ -1,7 +1,7 @@
 (function(){
+  var root = document.documentElement;
+  // The reference-inspired light theme is the default.
   try{
-    var stored = localStorage.getItem('tgw-theme');
-    var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', theme);
-  }catch(e){}
+    root.setAttribute('data-theme', localStorage.getItem('tgw-theme') === 'dark' ? 'dark' : 'light');
+  }catch(e){ root.setAttribute('data-theme', 'light'); }
 })();

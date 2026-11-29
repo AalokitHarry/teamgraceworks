@@ -1,105 +1,188 @@
 (() => {
+  const root = document.documentElement;
   const header = document.getElementById('siteHeader');
   const navToggle = document.getElementById('navToggle');
   const nav = document.getElementById('siteNav');
   const toTop = document.getElementById('toTop');
   const yearEl = document.getElementById('year');
   const form = document.getElementById('contactForm');
+  const heroForm = document.getElementById('heroForm');
   const themeToggle = document.getElementById('themeToggle');
+  const EMAIL = 'project.graceworks@gmail.com';
 
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Theme toggle (light/dark, persisted; defaults to system preference)
-  if (themeToggle) {
-    const root = document.documentElement;
-    const syncPressed = () => {
-      themeToggle.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
-    };
-    syncPressed();
+  const roleFilter = document.querySelector('.role-filter');
+  if (roleFilter) {
+    const roles = Array.from(document.querySelectorAll('.role[data-team]'));
+    const buttons = roleFilter.querySelectorAll('button');
+    const count = document.querySelector('.role-count');
+    roleFilter.hidden = false;
+    count.hidden = false;
+    function selectTeam(button) {
+      const team = button.dataset.team;
+      roles.forEach((role) => { role.hidden = team !== 'all' && role.dataset.team !== team; });
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      const visible = roles.filter((role) => !role.hidden).length;
+      count.textContent = visible + (visible === 1 ? ' open role' : ' open roles');
+    }
+    buttons.forEach((button) => button.addEventListener('click', () => selectTeam(button)));
+    selectTeam(buttons[0]);
+  }
 
+  const catalogueLinks = document.querySelectorAll('.catalogue-index-group a');
+  if (catalogueLinks.length) {
+    function markService() {
+      catalogueLinks.forEach((link) => {
+        if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    markService();
+    window.addEventListener('hashchange', markService);
+  }
+
+  // The visitor’s theme choice is shared across the site.
+  if (themeToggle) {
+    const current = () => (root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+    const syncPressed = () => themeToggle.setAttribute('aria-pressed', String(current() === 'dark'));
+    syncPressed();
     themeToggle.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      const next = current() === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
-      try {
-        localStorage.setItem('tgw-theme', next);
-      } catch (e) {}
+      try { localStorage.setItem('tgw-theme', next); } catch (e) {}
       syncPressed();
     });
   }
 
-  // Sticky header shadow + back-to-top visibility
+  // Sticky header hairline + back-to-top visibility
   const onScroll = () => {
-    const scrolled = window.scrollY > 12;
-    header.classList.toggle('is-scrolled', scrolled);
-    toTop.classList.toggle('is-visible', window.scrollY > 480);
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (toTop) toTop.classList.toggle('is-visible', window.scrollY > 640);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // Mobile nav toggle
+  // Mobile menu
   if (navToggle && nav) {
-    navToggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('is-open');
+    const setOpen = (open) => {
+      nav.classList.toggle('is-open', open);
       navToggle.classList.toggle('is-open', open);
       navToggle.setAttribute('aria-expanded', String(open));
-    });
-    nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('is-open');
-        navToggle.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    navToggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); navToggle.focus(); }
     });
   }
 
-  // Scroll-reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+  // Run each entrance once, just before it arrives at the bottom of the viewport.
+  if (motion.matches && 'IntersectionObserver' in window) {
+    const reveals = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('has-entered');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px 20px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((element) => {
+      if (element.getBoundingClientRect().top >= window.innerHeight) reveals.observe(element);
+    });
+  }
+
+  const openMail = (subject, body) => {
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  document.querySelectorAll('.film-dialog').forEach((film) => {
+    if (typeof film.showModal !== 'function') return;
+    const video = film.querySelector('video');
+    document.querySelectorAll(`[data-film="${film.id}"]`).forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        film.showModal();
+        video.play().catch(() => { /* Native controls remain available. */ });
+      });
+    });
+    film.addEventListener('close', () => video.pause());
+    film.addEventListener('click', (event) => {
+      if (event.target !== film) return;
+      const bounds = film.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) film.close();
+    });
+  });
+
+  if (form) {
+    const selected = new URLSearchParams(location.search).get('service');
+    const options = Array.from(form.elements.service.options);
+    if (options.some((option) => option.value === selected)) form.elements.service.value = selected;
+    document.querySelectorAll('[data-service]').forEach((link) => {
+      link.addEventListener('click', () => { form.elements.service.value = link.dataset.service; });
+    });
+  }
+
+  // Carry the service enquiry into the full contact form.
+  if (heroForm && form) {
+    heroForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.email.value = heroForm.email.value.trim();
+      form.elements.service.value = heroForm.elements.service.value;
+      document.getElementById('contact').scrollIntoView({ behavior: motion.matches ? 'smooth' : 'auto', block: 'start' });
+      setTimeout(() => form.name.focus({ preventScroll: true }), motion.matches ? 500 : 0);
+    });
   }
 
   // Contact form -> mailto (no backend on this static site)
   if (form) {
+    const status = document.getElementById('enquiryStatus');
+    const copy = document.getElementById('copyEnquiry');
+    const initialStatus = status.textContent;
+
+    function makeEnquiry() {
+      const name = form.elements.name.value.trim();
+      const email = form.elements.email.value.trim();
+      const service = form.elements.service.value;
+      const message = form.elements.message.value.trim();
+      return {
+        subject: `New enquiry from ${name} — ${service}`,
+        body: `Name: ${name}\nEmail: ${email}\nInterested in: ${service}\n\n${message}`,
+      };
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = form.name.value.trim();
-      const email = form.email.value.trim();
-      const service = form.service.value;
-      const message = form.message.value.trim();
-
-      const subject = `New enquiry from ${name} — ${service}`;
-      const body =
-        `Name: ${name}\n` +
-        `Email: ${email}\n` +
-        `Interested in: ${service}\n\n` +
-        `${message}`;
-
-      const mailto = `mailto:project.graceworks@gmail.com?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(body)}`;
-
-      window.location.href = mailto;
+      const { subject, body } = makeEnquiry();
+      openMail(subject, body);
     });
+
+    if (navigator.clipboard && copy) {
+      copy.hidden = false;
+      copy.addEventListener('click', async () => {
+        if (!form.reportValidity()) return;
+        const { subject, body } = makeEnquiry();
+        try {
+          await navigator.clipboard.writeText(`To: ${EMAIL}\nSubject: ${subject}\n\n${body}`);
+          status.textContent = 'Enquiry copied. Paste it into an email or message.';
+        } catch {
+          status.textContent = 'Couldn’t copy the enquiry. Try opening an email draft.';
+        }
+      });
+      form.addEventListener('input', () => {
+        if (status.textContent !== initialStatus) status.textContent = initialStatus;
+      });
+    }
   }
 
-  // Per-role vacancy application forms (Careers page)
+  // Per-role application forms (Careers page)
   document.querySelectorAll('.vacancy-card__toggle').forEach((btn) => {
     const targetForm = document.getElementById(btn.getAttribute('aria-controls'));
     if (!targetForm) return;
-
     btn.addEventListener('click', () => {
       const wasHidden = targetForm.hasAttribute('hidden');
       targetForm.toggleAttribute('hidden', !wasHidden);
@@ -117,27 +200,16 @@
       e.preventDefault();
       const role = vacForm.getAttribute('data-role');
       const name = vacForm.name.value.trim();
-      const email = vacForm.email.value.trim();
-      const phone = vacForm.phone.value.trim();
-      const availability = vacForm.availability.value;
-      const link = vacForm.link.value.trim();
-      const message = vacForm.message.value.trim();
-
-      const subject = `Job application — ${role} — ${name}`;
-      const body =
+      openMail(
+        `Job application — ${role} — ${name}`,
         `Name: ${name}\n` +
-        `Email: ${email}\n` +
-        `Phone: ${phone}\n` +
-        `Availability: ${availability}\n` +
-        `Applying for: ${role}\n` +
-        `Portfolio/resume link: ${link}\n\n` +
-        `${message}`;
-
-      const mailto = `mailto:project.graceworks@gmail.com?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(body)}`;
-
-      window.location.href = mailto;
+          `Email: ${vacForm.email.value.trim()}\n` +
+          `Phone: ${vacForm.phone.value.trim()}\n` +
+          `Availability: ${vacForm.availability.value}\n` +
+          `Applying for: ${role}\n` +
+          `Portfolio/resume link: ${vacForm.link.value.trim()}\n\n` +
+          `${vacForm.message.value.trim()}`
+      );
     });
   });
 })();
