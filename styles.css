@@ -798,8 +798,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 #contact .contact__form { backdrop-filter: blur(13px); }
 #contact .contact-layout { align-items: center; }
 @media(max-width: 660px) {
-  .mast-layout { min-height: 405px; padding-block: 48px; }
-  .mast-main h1 { font-size: clamp(2.6rem, 11.6vw, 5rem); }
+  /* Phone hero: the headline fills the width and the hero fills most of the first screen. */
+  .mast-layout { min-height: max(470px, calc(100svh - var(--header) - 110px)); padding-block: 40px; }
+  .mast-main h1 { font-size: clamp(2.6rem, 16.5vw, 5rem); }
+  .mast-main h1 > .mast-line { flex-wrap: wrap; row-gap: 0; }
+  /* Section headings step down so the hero stays the largest type on the page. */
+  h2 { font-size: clamp(1.95rem, 8.6vw, 2.6rem); }
+  #services .section-heading h2, #reviews .section-heading h2, .facts h2 { max-width: none; }
+  /* Client work: name on its own line, the film or site button below it. */
+  .work-body { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .work-art { min-height: 250px; }
+  .work-art p { max-width: 64%; font-size: clamp(1.6rem, 7.2vw, 2rem); line-height: 1.02; }
+  .work-art img { width: 36%; }
   .mast-photo { width: 1.61em; }
   .mast-main .actions { gap: 9px 18px; }
   .mast-foot { text-align: left; flex-wrap: wrap; }
