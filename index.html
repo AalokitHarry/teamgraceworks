@@ -17,7 +17,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
     <link rel="apple-touch-icon" href="assets/favicon-192.png">
     <link rel="preload" as="font" type="font/woff2" href="assets/figtree-variable.woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=studio-2026-16">
+    <link rel="stylesheet" href="styles.css?v=studio-2026-17">
   </head>
   <body class="page-index">
     <a href="#top" class="skip">Skip to content</a>
@@ -204,12 +204,14 @@
               <div class="work-art" data-reveal="image">
                 <span class="work-genre">Social media</span>
                 <p>“Professional<br>and <em>prompt.</em>”</p>
+                <img src="assets/poshtik-review-reel-poster.webp" width="360" height="640" alt="" loading="lazy">
               </div>
               <div class="work-body">
                 <div>
                   <h3>The Poshtik Kitchen</h3>
                   <p>Poshtik team</p>
                 </div>
+                <a data-film="poshtik-film" class="btn film-button" href="assets/poshtik-review-reel.mp4" aria-haspopup="dialog">Watch the reel · 0:17 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m10.5 8 4 4-4 4"/></svg></a>
               </div>
               <figure class="review-details">
                 <figcaption>“The desired work on time”</figcaption>
@@ -362,6 +364,18 @@
           </form>
         </header>
         <video controls playsinline preload="none" poster="assets/stjoseph-review-reel-poster.webp" src="assets/stjoseph-review-reel.mp4"></video>
+      </dialog>
+      <dialog id="poshtik-film" class="film-dialog" aria-labelledby="poshtik-film-title">
+        <header>
+          <div>
+            <small>Client review reel</small>
+            <h2 id="poshtik-film-title">The Poshtik Kitchen</h2>
+          </div>
+          <form method="dialog">
+            <button type="submit" aria-label="Close film" autofocus><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+          </form>
+        </header>
+        <video controls playsinline preload="none" poster="assets/poshtik-review-reel-poster.webp" src="assets/poshtik-review-reel.mp4"></video>
       </dialog>
     </main>
     <footer class="footer">

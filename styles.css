@@ -318,6 +318,7 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 }
 .work-story--social .work-art { background: radial-gradient(ellipse at 85% 85%, #2f5a1f, transparent 62%), #13130f; color: #f4efe3; }
 .work-story--social .work-art em { color: #ecc66f; }
+.work-story--social .work-art img { border-color: #4a5a32; }
 .work-story--social .work-art::after {
   content: "";
   position: absolute;
