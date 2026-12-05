@@ -255,9 +255,9 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(20px, 3vw, 60px);
 }
-/* Three stories: side by side on wide screens; on tablets the third spans the row. */
-@media (min-width: 1280px) {
-  .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Four stories: two by two, and all four side by side once the screen is wide enough. */
+@media (min-width: 1680px) {
+  .work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .work-grid .work-art { min-height: 0; height: clamp(250px, 16.5vw, 320px); }
   .work-grid .work-art p { max-width: 66%; font-size: clamp(1.5rem, 1.8vw, 2.5rem); }
   .work-grid .work-art img { width: 26%; right: 5%; }
@@ -314,6 +314,15 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
   z-index: -1;
   inset: 20% -40% -60% 40%;
   background: repeating-radial-gradient(circle, transparent 0 15px, #00194122 16px 17px, transparent 18px 27px);
+}
+.work-story--social .work-art { background: radial-gradient(ellipse at 85% 85%, #2f5a1f, transparent 62%), #13130f; color: #f4efe3; }
+.work-story--social .work-art em { color: #ecc66f; }
+.work-story--social .work-art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 35% -45% -70% 38%;
+  background: repeating-radial-gradient(circle, transparent 0 15px, #62b13d30 16px 17px, transparent 18px 27px);
 }
 .work-story--web .work-art::after {
   content: "";
