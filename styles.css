@@ -308,6 +308,7 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 .work-story--web .work-art em { color: #79530c; }
 .work-story--marketing .work-art { background: radial-gradient(ellipse at 80% 20%, #f6d27a, transparent 60%), #e8ad22; color: var(--brand-navy); }
 .work-story--marketing .work-art em { color: #6b4200; }
+.work-story--marketing .work-art img { transform: rotate(8deg); border-color: #9a7414; }
 .work-story--marketing .work-art::after {
   content: "";
   position: absolute;
