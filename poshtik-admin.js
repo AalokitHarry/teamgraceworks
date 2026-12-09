@@ -1,6 +1,13 @@
 // The Poshtik Kitchen — Enquiry Desk (admin).
 // The password is checked by the Google Apps Script, not here; this page holds no enquiry data until it answers.
 (function () {
+  // Refuse to run inside another site's frame, so nobody can overlay this page and catch the password.
+  // (GitHub Pages can't send frame-blocking headers, and browsers ignore frame-ancestors in a meta tag.)
+  if (window.top !== window.self) {
+    document.body.textContent = 'This page can only be opened directly.';
+    try { window.top.location.replace(window.location.href); } catch (e) {}
+    return;
+  }
   var endpoint = (document.body.dataset.endpoint || '').trim();
   var AUTO_LOCK_MS = 30 * 60 * 1000;
   var password = '';
